@@ -391,7 +391,7 @@ mini-framework/
 │   │   └── api.php
 │
 ```
-`Article` est l’entité principale · `Section` classe les articles
+`Cours` est l’entité principale · `Matiere` classe les articles
 
 ---
 
