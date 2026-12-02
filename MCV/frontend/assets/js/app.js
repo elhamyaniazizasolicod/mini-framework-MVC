@@ -1,10 +1,10 @@
-const form=document.getElementById("form-domaine")
+const form=document.getElementById("form-matiere")
 const sectionForm=document.getElementById("section-form")
 const btnAjouter=document.getElementById("btn-show-form")
 const btnAnnuler=document.getElementById("btn-cancel-form")
-const tbody=document.getElementById("table-domaines-body")
+const tbody=document.getElementById("table-matieres-body")
 const btnEnregister=document.getElementById("enregister")
-const api="./api/api.php"
+const api="../backend/api/api.php"
 
 
 function Loading(isloading){
@@ -37,13 +37,13 @@ function Toast(message,type="success"){
     },3000)
 }
 
-async function AfficherDomaines(){
+async function AfficherMatières(){
     try {
         const response = await fetch(api)
         const data = await response.json()
 
         if (!response.ok) {
-            throw new Error(data.message || "Impossible de charger les domaines")
+            throw new Error(data.message || "Impossible de charger les matières")
         }
 
         tbody.innerHTML=""
@@ -52,11 +52,9 @@ async function AfficherDomaines(){
             tr.innerHTML=`
                 <td class="px-4 py-3"></td>
                 <td class="px-4 py-3"></td>
-                <td class="px-4 py-3"></td>
             `
-            tr.children[0].textContent=matiere["id_matiere"]
-            tr.children[1].textContent=matiere["nom_matiere"]
-            tr.children[2].textContent=matiere["description"]
+            tr.children[0].textContent=matiere["nom_matiere"]
+            tr.children[1].textContent=matiere["description"]
             tbody.appendChild(tr)
         })
     }
@@ -68,7 +66,7 @@ async function AfficherDomaines(){
 
 
 document.addEventListener("DOMContentLoaded",()=>{
-    AfficherDomaines()
+    AfficherMatières()
     form.addEventListener("submit",(e)=>{
         e.preventDefault()
         Loading(true)
@@ -88,7 +86,7 @@ document.addEventListener("DOMContentLoaded",()=>{
             Toast(data.message)
             form.reset()
             sectionForm.classList.add("hidden")
-            AfficherDomaines()
+            AfficherMatières()
         }).catch(error=>{
             Loading(false)
             Toast(error.message,"failed")

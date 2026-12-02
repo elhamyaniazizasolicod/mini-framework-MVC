@@ -26,11 +26,11 @@ class Router
         $this->addRoute('DELETE', $uri, $action);
     }
 
-    
     private function normalizeUri(string $uri): string
     {
-     $method = strtoupper($method);
-        $uri = $this->normalizeUri($uri);
+        $path = parse_url($uri, PHP_URL_PATH) ?: '/';
+
+        return rtrim($path, '/') ?: '/';
     }
 
     private function addRoute(string $method, string $uri, array $action): void
@@ -40,24 +40,23 @@ class Router
 
     public function dispatch(string $uri, string $method): void
     {
+        header('Content-Type: application/json; charset=utf-8');
+        header('Access-Control-Allow-Origin: *');
+
         $method = strtoupper($method);
         $uri = $this->normalizeUri($uri);
 
         if (!isset($this->routes[$method][$uri])) {
             http_response_code(404);
-
             echo json_encode([
                 'success' => false,
-                'message' => 'Route introuvable'
-            ]);
-
+                'message' => 'Route introuvable',
+            ], JSON_UNESCAPED_UNICODE);
             return;
         }
 
         [$controller, $action] = $this->routes[$method][$uri];
-
         $controllerInstance = new $controller();
-
         $controllerInstance->$action();
     }
 }
