@@ -26,6 +26,7 @@ class Router
         $this->addRoute('DELETE', $uri, $action);
     }
 
+    
     private function normalizeUri(string $uri): string
     {
      $method = strtoupper($method);
